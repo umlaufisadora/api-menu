@@ -1,0 +1,96 @@
+const destaquesContainer = document.getElementById("destaques-showcase");
+
+const cardImage = document.querySelector('.card-image');
+const category = document.querySelector('.card-category');
+const title = document.querySelector('.card-title');
+const desc = document.querySelector('.card-desc');
+const price = document.querySelector('.price');
+let html = "";
+
+
+async function loadFeaturedProducts()
+{
+    const res = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+
+    const data = await res.json();
+    try
+    {
+        data = data.sort((a,b) => a.preco - b.preco);
+        console.log(data);
+
+        let html = " ";
+    
+        data.forEach(product => 
+        {
+            if(product.destacado === true)
+            {
+                html+= `
+                <div class="card" onclick="window.location.href='detail.html?id=${product.id}'" style="cursos:pointer">
+                    <img src="${product.imagem}" alt="Nome do Produto" class="card-image" onerror="this.src='${product.imagem}'">
+                    <div class="card-body">
+                        <span class="card-category text-muted">${product.categoria}</span>
+                        <h3 class="card-title">${product.nome}</h3>
+                        <p class="card-desc">${product.descricao}</p>
+                        <div class="card-footer">
+                            <span class="price">R$ ${product.preco}</span>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); window.location.href='detail.html?id=${product.id}'">
+                                Ver Mais
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `
+
+
+                console.log(product.id);
+            }
+        });
+
+        destaquesContainer.innerHTML = html;
+    }
+    catch(erro)
+    {
+        console.error(erro);
+    }
+}
+
+const btnSecondary = document.querySelector(".btn-seconday");
+
+btnSecondary.addEventListener('click', () =>
+{
+    showDetails();
+});
+
+async function loadProductDetail() 
+{
+    const params = new URLSearchParams(window.location.search).get("id");
+
+    const res = await fetch(`https://api-restaurante-5iqb.onrender.com/api/produtos/${params}`)
+    const data = await res.json();
+
+    try
+    {
+
+        const infoPrato = document.querySelector(".detail-container");
+
+    let html = `
+        <img src="https://placehold.co/600x400?text=Sem+Imagem" alt="Nome do Produto" class="detail-image" onerror="this.src='https://placehold.co/600x400?text=Sem+Imagem'">
+            <div class="detail-info">
+            <span class="badge">Categoria</span>
+            <h1 style="margin-top: 1rem; font-size: 2.5rem;">Nome do Produto</h1>
+            <p class="detail-price">R$ 0,00</p>
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                Descrição detalhada do produto irá aparecer aqui.
+            </p>
+          <p style="color: var(--text-muted); font-size: 0.9rem">ID: 123</p>
+          <p style="color: var(--primary-color); margin-top: 10px"><i class="fas fa-star"></i> Item em Destaque</p>
+        </div>
+    `
+    }
+    catch(erro)
+    {
+        console.error(erro)
+    }
+
+
+}

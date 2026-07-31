@@ -1,0 +1,7 @@
+const destaques = document.getElementById("destaques-showcase");
+
+destaques = async () =>{
+    await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+    .then(response => response.json())
+    .then(data => console.log(data));
+}

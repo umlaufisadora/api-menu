@@ -1,0 +1,44 @@
+const destaquesContainer = document.getElementById("destaques-showcase");
+
+const cardImage = document.querySelector('.card-image');
+const category = document.querySelector('.card-category');
+const title = document.querySelector('.card-title');
+const desc = document.querySelector('.card-desc');
+const price = document.querySelector('.price');
+
+async function loadFeaturedProducts() {
+
+    const res = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+
+    const data = await res.json();
+
+    console.log(data);
+
+    return data;
+}
+
+const showFeatured = async() =>
+{
+    try
+    {
+
+        let data = await loadFeaturedProducts();
+        data = data.splice(0,6);
+        console.log(data);
+        //cardImage.innerText = data.imagem;
+
+        data.fo
+        title.innerText = data[0].nome;
+        category.innerText = data[0].categoria;
+        cardImage.src = data[0].imagem;
+        desc.innerText = data[0].descricao;
+        price.innerText = `R$ ${data[0].preco}`;
+
+        console.log(data[0])
+    }
+    catch(erro)
+    {
+        console.error("Socorrooo")
+    }
+}
+

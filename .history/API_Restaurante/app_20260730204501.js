@@ -1,0 +1,171 @@
+const destaquesContainer = document.getElementById("destaques-showcase");
+
+const cardImage = document.querySelector('.card-image');
+const category = document.querySelector('.card-category');
+const title = document.querySelector('.card-title');
+const desc = document.querySelector('.card-desc');
+const price = document.querySelector('.price');
+
+async function loadFeaturedProducts()
+{
+    const res = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+
+    let data = await res.json();
+    try
+    {
+        data = data.sort((a,b) => a.preco - b.preco);
+        console.log(data);
+
+        let html = " ";
+    
+        data.forEach(product => 
+        {
+            if(product.destacado === true)
+            {
+                html+= `
+                <div class="card" onclick="window.location.href='detail.html?id=${product.id}'" style="cursos:pointer">
+                    <img src="${product.imagem}" alt="Nome do Produto" class="card-image" onerror="this.src='${product.imagem}'">
+                    <div class="card-body">
+                        <span class="card-category text-muted">${product.categoria}</span>
+                        <h3 class="card-title">${product.nome}</h3>
+                        <p class="card-desc">${product.descricao}</p>
+                        <div class="card-footer">
+                            <span class="price">R$ ${product.preco}</span>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); window.location.href='detail.html?id=${product.id}'">
+                                Ver Mais
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `
+
+
+                console.log(product.id);
+            }
+        });
+
+        destaquesContainer.innerHTML = html;
+
+
+        if(data.Error)
+        {
+            throw new Error("LoadFeaturedProduct");
+        }
+    }
+    catch(erro)
+    {
+        console.error(erro);
+    }
+}
+
+
+async function loadProductDetail() 
+{
+    const params = new URLSearchParams(window.location.search).get("id");
+
+    const res = await fetch(`https://api-restaurante-5iqb.onrender.com/api/produtos/${params}`)
+    const data = await res.json();
+
+    const resAll = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+
+    const dataAll = await resAll.json();
+
+    try
+    {
+        const infoPrato = document.querySelector(".detail-container");
+
+        let html = `
+            <img src="${data.imagem}" alt="Nome do Produto" class="detail-image" onerror="this.src='${data.imagem}'">
+                <div class="detail-info">
+                    <span class="badge">${data.categoria}</span>
+                    <h1 style="margin-top: 1rem; font-size: 2.5rem;">${data.nome}</h1>
+                    <p class="detail-price">R$ ${data.preco}</p>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                        ${data.descricao};
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem">ID: ${data.id}</p>
+                    <p style="color: var(--primary-color); margin-top: 10px"><i class="fas fa-star"></i> Item em Destaque</p>
+                </div>
+                `
+
+        infoPrato.innerHTML = html;
+
+        const suggestPrato = document.querySelector("#sugestoes-grid");
+
+        let htmlAll = " ";
+        let i = 0;
+
+        dataAll.forEach(product => 
+        {
+            if(product.categoria === data.categoria && product.id !== data.id)
+            {
+                htmlAll+= `
+                <div class="card" onclick="window.location.href='detail.html?id=${product.id}'" style="cursos:pointer">
+                    <img src="${product.imagem}" alt="Nome do Produto" class="card-image" onerror="this.src='${product.imagem}'">
+                    <div class="card-body">
+                        <span class="card-category text-muted">${product.categoria}</span>
+                        <h3 class="card-title">${product.nome}</h3>
+                        <p class="card-desc">${product.descricao}</p>
+                        <div class="card-footer">
+                            <span class="price">R$ ${product.preco}</span>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); window.location.href='detail.html?id=${product.id}'">
+                                Ver Mais
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `
+                i++;
+
+                if(i >= 3)
+                {
+                    return true;
+                }
+            }
+        });
+
+        suggestPrato.innerHTML = htmlAll;
+
+        if(data.Error)
+        {
+            throw new Error("LoadProductDetail");
+        }
+
+        if(dataAll.Error)
+        {
+            throw new Error("LoadProductDetail ALLLLL");
+        }
+    }
+    catch(erro)
+    {
+        console.error(erro)
+    }
+}
+
+async function loadMenu() 
+{
+    const resEntrada = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos?categoria=Entradas')
+    let dataEntrada = await resEntrada.json();
+
+    const resEntrada = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos?categoria=Entradas')
+    let dataEntrada = await resEntrada.json();
+
+    const resEntrada = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos?categoria=Entradas')
+    let dataEntrada = await resEntrada.json();
+
+    const resEntrada = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos?categoria=Entradas')
+    let dataEntrada = await resEntrada.json();
+    try
+    {
+        const bloco = document.querySelector(".bloco-grupo-pratos");
+        const cardPrato = document.querySelector(".card");
+
+        let html = " ";
+
+        cata
+    }
+    catch(erro)
+    {
+        console.error(erro);
+    }
+}

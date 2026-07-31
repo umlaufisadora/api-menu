@@ -1,0 +1,22 @@
+const destaques = document.getElementById("destaques-showcase");
+
+destaques = async () =>{
+    const res = [] = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
+    .then(response => response.json())
+    .then(data => console.log(data));
+
+    const data = await res.json();
+
+    return data;
+}
+
+const showDestaques = async() =>
+{
+    let data = [] = destaques();
+
+    data = data.splice(0,6);
+
+    const cardImage = document.getElementsByClassName('card-image');
+    const category
+    
+}

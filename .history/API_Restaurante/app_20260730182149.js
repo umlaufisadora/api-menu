@@ -1,0 +1,1 @@
+const destaques = document.ge
