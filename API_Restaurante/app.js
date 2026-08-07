@@ -143,19 +143,20 @@ async function loadProductDetail()
         console.error(erro)
     }
 }
+let produtos = []
 
-async function loadMenu()
+async function loadMenu(produtos)
 { 
     const resTotal = await fetch('https://api-restaurante-5iqb.onrender.com/api/stats');
     let dataTotal = await resTotal.json();
 
+
     const resCategoria = await fetch('https://api-restaurante-5iqb.onrender.com/api/categorias');
     let dataCategoria = await resCategoria.json();
 
-    const resAll = await fetch('https://api-restaurante-5iqb.onrender.com/api/produtos')
-    const dataAll = await resAll.json();
+    const resAll = await fetch("https://api-restaurante-5iqb.onrender.com/api/produtos");
+    produtos = await resAll.json();
 
-    console.log(dataAll);
     console.log(dataTotal);
     console.log(dataCategoria);
 
@@ -184,10 +185,10 @@ async function loadMenu()
             `
             i++;
 
-            dataAll.forEach(product  =>
+            produtos.forEach(product  =>
             {
-                 console.log(JSON.stringify(product, null, 2));
-                if(dataAll.categoria === categoria)
+                //console.log(JSON.stringify(product, null, 2));
+                if(product.categoria === categoria.value)
                 {
                     console.log("aqui")
                     html +=`
@@ -196,7 +197,7 @@ async function loadMenu()
                             <div class="card-body">
                                 <span class="card-category text-muted">${product.categoria}</span>
                                 <h3 class="card-title">${product.nome}</h3>
-                                <p class="card-desc">${product.descricao}</p>
+                                <p class="card-desc">${product.descricao ? "Item em Destaque" : "Não destacado"}</p>
                                 <div class="card-footer">
                                     <span class="price">R$ ${product.preco}</span>
                                     <button class="btn btn-secondary" onclick="event.stopPropagation(); window.location.href='detail.html?id=${product.id}'">
@@ -225,3 +226,24 @@ async function loadMenu()
         console.error(erro);
     }
 }
+
+const maiorMenorPreco = document.querySelectorAll(".seletor-ordem").forEach(select =>
+{
+    
+
+    select.addEventListener("change", e => {
+        if(maiorMenorPreco.value === "asc")
+        {
+            produtos.sort((a,b) => a.preco+b.preco);
+            return dataAsc
+        }
+        else
+        {
+            produtos.sort((a,b) => a.preco-b.preco)
+        }
+        })
+
+        loadMenu(produtos);
+}
+)
+
